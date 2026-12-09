@@ -4,3 +4,21 @@ __pycache__/
 *$py.class
 .ipynb_checkpoints/
 .DS_Store
+
+# Presentasi, slide, dan dokumen non-inti
+*.pdf
+!docs/*.pdf
+*.pptx
+*.ppt
+*.docx
+
+# File sementara / scratch
+scratch_*.txt
+*.tmp
+*.bak
+*.log
+
+# Editor & OS
+.vscode/
+.idea/
+Thumbs.db
