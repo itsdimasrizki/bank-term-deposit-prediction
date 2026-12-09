@@ -110,3 +110,24 @@ df_new['rekomendasi_kontak'] = np.where(
 )
 print(df_new[['age', 'job', 'balance', 'housing', 'loan', 'poutcome', 'propensity_score', 'rekomendasi_kontak']])
 ```
+
+---
+
+## 6. Deployment Web & REST API (FastAPI)
+
+Aplikasi deployment tersedia pada paket `app/` (menggunakan `FastAPI`, `Uvicorn`, serta dashboard web bawaan pada route `/`).
+
+### Menjalankan Server Lokal
+```bash
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+Setelah berjalan, buka:
+- **Dashboard Web Interaktif:** `http://127.0.0.1:8000/` (simulasi 1 nasabah & upload CSV *batch scoring* 3-Tier)
+- **Swagger UI / Dokumentasi API:** `http://127.0.0.1:8000/docs`
+- **Endpoint Utama:** `GET /health`, `GET /model-info`, `POST /predict`, `POST /predict-batch`, `POST /predict-json-batch`
+
+### Menjalankan Pengujian API
+```bash
+pytest -v
+```

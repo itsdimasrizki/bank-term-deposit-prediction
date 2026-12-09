@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Propensity Scoring Deposito · Kelompok 44</title>
+  <style>
+    :root {
+      --bg: #FBF9F5;
+      --surface: #F3EFE8;
+      --card: #FFFFFF;
+      --ink: #1C1917;
+      --body: #3A3532;
+      --muted: #6E6762;
+      --rule: #DED7CE;
+      --accent: #BD3919;
+      --accent-tint: #F9EAE5;
+      --green: #16653E;
+      --green-tint: #E8F5EE;
+      --amber: #B45309;
+      --amber-tint: #FEF3C7;
+      --mono: "Consolas", "Courier New", monospace;
+      --serif: "Georgia", serif;
+      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--ink);
+      color: #FBF9F5;
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--accent);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .topbar .brand {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: #F9EAE5;
+    }
+    .topbar .brand span { color: #F16A48; font-weight: 700; }
+    .topbar .links a {
+      color: #FBF9F5;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 6px 12px;
+      border: 1px solid #4A433E;
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+    .topbar .links a:hover { border-color: #F16A48; color: #F16A48; }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    .hero-head h1 {
+      font-family: var(--serif);
+      color: var(--ink);
+      font-size: clamp(24px, 3vw, 32px);
+      margin: 0 0 6px;
+    }
+    .hero-head p {
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: 14px;
+    }
+    .rule-bar {
+      height: 2px;
+      background: var(--rule);
+      position: relative;
+      margin-bottom: 22px;
+    }
+    .rule-bar::before {
+      content: "";
+      position: absolute;
+      left: 0; top: -1px;
+      width: 140px; height: 4px;
+      background: var(--accent);
+    }
+
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .kpi {
+      background: var(--card);
+      border-top: 2px solid var(--rule);
+      padding: 14px 16px;
+    }
+    .kpi.primary { border-top-color: var(--accent); background: var(--accent-tint); }
+    .kpi .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .kpi .val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .kpi.primary .val { color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 18px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-single {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .grid-single { grid-template-columns: 1fr; }
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 20px 22px;
+    }
+    .box h2 {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .btn-ghost {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-family: var(--mono);
+    }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #FFF;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFF;
+      border: none;
+      padding: 11px 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 16px;
+      font-family: var(--sans);
+    }
+    .btn-primary:hover { background: #9D2D12; }
+
+    .score-card {
+      border-top: 3px solid var(--accent);
+    }
+    .score-big {
+      font-family: var(--mono);
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 6px 0;
+    }
+    .meter-track {
+      height: 10px;
+      background: var(--surface);
+      position: relative;
+      margin: 12px 0 8px;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .meter-thresh {
+      position: absolute;
+      left: 19%;
+      top: -4px;
+      width: 2px;
+      height: 18px;
+      background: var(--ink);
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      margin-top: 8px;
+    }
+    .badge-yes { background: var(--green-tint); color: var(--green); }
+    .badge-no  { background: var(--surface); color: var(--muted); }
+    .badge-t1  { background: var(--accent-tint); color: var(--accent); }
+    .badge-t2  { background: var(--amber-tint); color: var(--amber); }
+    .badge-t3  { background: var(--surface); color: var(--muted); }
+
+    .batch-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      padding: 9px 10px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--accent);
+      font-size: 12px;
+      color: var(--ink);
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .num {
+      text-align: right;
+      font-family: var(--mono);
+    }
+    tr.row-yes { background: #FDF7F5; }
+    .err-msg {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span>EX-ANTE</span> PROPENSITY SCORING · DEPOSITO BERJANGKA · KELOMPOK 44</div>
+    <div class="links">
+      <a href="/docs" target="_blank">Swagger API (/docs)</a>
+      <a href="/health" target="_blank">Health (/health)</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-head">
+      <h1>Dashboard Scoring Prioritas Panggilan Telemarketing</h1>
+      <p>Model terlatih <code>HistGradientBoostingClassifier</code> tanpa kebocoran fitur durasi panggilan (<em>ex-ante</em>).</p>
+      <div class="rule-bar"></div>
+    </section>
+
+    <section class="telemetry" id="telemetry-cards">
+      <div class="kpi primary"><div class="label">PR-AUC Uji</div><div class="val" id="kpi-pr">0,4618</div></div>
+      <div class="kpi"><div class="label">ROC-AUC Uji</div><div class="val" id="kpi-roc">0,8046</div></div>
+      <div class="kpi"><div class="label">Threshold Optimal (F1)</div><div class="val" id="kpi-thresh">0,19</div></div>
+      <div class="kpi"><div class="label">Lift Desil 1 (Top 10%)</div><div class="val" id="kpi-lift">4,47×</div></div>
+      <div class="kpi"><div class="label">Capture Top 40%</div><div class="val" id="kpi-cap">77,60%</div></div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('single', this)">1. Simulasi 1 Nasabah</button>
+      <button class="tab-btn" onclick="switchTab('batch', this)">2. Batch Scoring CSV Harian</button>
+    </div>
+
+    <!-- PANEL 1: SINGLE PREDICTION -->
+    <section id="panel-single" class="panel active">
+      <div class="grid-single">
+        <div class="box">
+          <h2>Profil 15 Fitur Ex-Ante Nasabah</h2>
+          <div class="presets">
+            <button type="button" class="btn-ghost" onclick="applyPreset('high')">Preset Prioritas Tinggi</button>
+            <button type="button" class="btn-ghost" onclick="applyPreset('mid')">Preset Prioritas Sedang</button>
+            <button type="button" class="btn-ghost" onclick="applyPreset('low')">Preset Lewati</button>
+          </div>
+          <form id="single-form" onsubmit="submitSingle(event)">
+            <div class="form-grid">
+              <div><label>age</label><input type="number" name="age" min="18" max="120" value="51" required /></div>
+              <div>
+                <label>job</label>
+                <select name="job">
+                  <option>admin.</option><option>blue-collar</option><option>entrepreneur</option>
+                  <option>housemaid</option><option selected>management</option><option>retired</option>
+                  <option>self-employed</option><option>services</option><option>student</option>
+                  <option>technician</option><option>unemployed</option><option>unknown</option>
+                </select>
+              </div>
+              <div>
+                <label>marital</label>
+                <select name="marital">
+                  <option selected>married</option><option>single</option><option>divorced</option>
+                </select>
+              </div>
+              <div>
+                <label>education</label>
+                <select name="education">
+                  <option>primary</option><option>secondary</option><option selected>tertiary</option><option>unknown</option>
+                </select>
+              </div>
+              <div>
+                <label>default</label>
+                <select name="default"><option selected>no</option><option>yes</option></select>
+              </div>
+              <div><label>balance (€)</label><input type="number" step="1" name="balance" value="469" required /></div>
+              <div>
+                <label>housing (KPR)</label>
+                <select name="housing"><option selected>no</option><option>yes</option></select>
+              </div>
+              <div>
+                <label>loan (Pinjaman)</label>
+                <select name="loan"><option selected>no</option><option>yes</option></select>
+              </div>
+              <div>
+                <label>contact</label>
+                <select name="contact"><option selected>cellular</option><option>telephone</option><option>unknown</option></select>
+              </div>
+              <div><label>day</label><input type="number" name="day" min="1" max="31" value="15" required /></div>
+              <div>
+                <label>month</label>
+                <select name="month">
+                  <option>jan</option><option>feb</option><option>mar</option><option selected>apr</option>
+                  <option>may</option><option>jun</option><option>jul</option><option>aug</option>
+                  <option>sep</option><option>oct</option><option>nov</option><option>dec</option>
+                </select>
+              </div>
+              <div><label>campaign</label><input type="number" name="campaign" min="1" value="1" required /></div>
+              <div><label>pdays</label><input type="number" name="pdays" min="-1" value="181" required /></div>
+              <div><label>previous</label><input type="number" name="previous" min="0" value="2" required /></div>
+              <div>
+                <label>poutcome</label>
+                <select name="poutcome">
+                  <option selected>success</option><option>other</option><option>failure</option><option>unknown</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-primary" type="submit">Hitung Propensity Score</button>
+          </form>
+          <div id="single-error" class="err-msg"></div>
+        </div>
+
+        <div class="box score-card">
+          <h2>Hasil Penilaian & SOP Tiering</h2>
+          <div style="font-size:12px; color:var(--muted);">Skor Peluang Membuka Deposito (0–1)</div>
+          <div class="score-big" id="res-score">—</div>
+          <div class="meter-track">
+            <div class="meter-fill" id="res-meter"></div>
+            <div class="meter-thresh" title="Threshold optimal 0,19"></div>
+          </div>
+          <div style="font-family:var(--mono); font-size:11px; color:var(--muted);">
+            Garis hitam = ambang batas optimal <strong>0,19</strong>
+          </div>
+          <div id="res-badges"></div>
+          <p id="res-action" style="margin-top:14px; font-size:13.5px; color:var(--ink);">
+            Klik <strong>Hitung Propensity Score</strong> untuk mengevaluasi profil nasabah.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: BATCH CSV -->
+    <section id="panel-batch" class="panel">
+      <div class="box">
+        <h2>Batch Scoring Daftar Calon Nasabah Harian (.CSV)</h2>
+        <p style="font-size:13px; color:var(--muted); margin-top:0;">
+          Unggah file CSV berkolom 15 fitur (pemisah koma <code>,</code> atau titik koma <code>;</code>). Jika kolom <code>duration</code> ada, sistem otomatis membuangnya agar tetap <em>ex-ante</em>.
+        </p>
+        <div class="batch-controls">
+          <input type="file" id="csv-file" accept=".csv" style="max-width:340px;" />
+          <button type="button" class="btn-primary" style="margin-top:0;" onclick="uploadCsv()">Scoring File CSV</button>
+          <button type="button" class="btn-ghost" onclick="runTemplateSample()">Muat & Uji Template 5 Nasabah</button>
+          <button type="button" class="btn-ghost" id="btn-download" style="display:none;" onclick="downloadCsv()">Download Hasil CSV</button>
+        </div>
+        <div id="batch-error" class="err-msg"></div>
+
+        <div class="telemetry" id="batch-summary" style="display:none; margin-top:16px;">
+          <div class="kpi"><div class="label">Total Nasabah</div><div class="val" id="b-total">0</div></div>
+          <div class="kpi primary"><div class="label">Prioritas (≥ 0,19)</div><div class="val" id="b-call">0</div></div>
+          <div class="kpi"><div class="label">Tier 1 (Top 20%)</div><div class="val" id="b-t1">0</div></div>
+          <div class="kpi"><div class="label">Tier 2 (Desil 3–4)</div><div class="val" id="b-t2">0</div></div>
+          <div class="kpi"><div class="label">Tier 3 (Digital)</div><div class="val" id="b-t3">0</div></div>
+        </div>
+
+        <div class="table-wrap" id="batch-table-wrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th class="num">Rank</th>
+                <th class="num">Usia</th>
+                <th>Pekerjaan</th>
+                <th class="num">Saldo (€)</th>
+                <th>KPR</th>
+                <th>poutcome</th>
+                <th class="num">Propensity Score</th>
+                <th>Rekomendasi</th>
+                <th>Tier Operasional</th>
+              </tr>
+            </thead>
+            <tbody id="batch-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const fmtId = (n, d = 4) => Number(n).toFixed(d).replace('.', ',');
+    let lastBatchRows = [];
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + name).classList.add('active');
+    }
+
+    const PRESETS = {
+      high: { age: 51, job: 'management', marital: 'married', education: 'tertiary', default: 'no', balance: 469, housing: 'no', loan: 'no', contact: 'cellular', day: 15, month: 'apr', campaign: 1, pdays: 181, previous: 2, poutcome: 'success' },
+      mid:  { age: 31, job: 'blue-collar', marital: 'single', education: 'unknown', default: 'no', balance: 6281, housing: 'no', loan: 'no', contact: 'cellular', day: 22, month: 'oct', campaign: 1, pdays: 128, previous: 3, poutcome: 'other' },
+      low:  { age: 40, job: 'blue-collar', marital: 'married', education: 'primary', default: 'no', balance: 640, housing: 'yes', loan: 'yes', contact: 'unknown', day: 8, month: 'may', campaign: 2, pdays: -1, previous: 0, poutcome: 'unknown' }
+    };
+
+    function applyPreset(key) {
+      const form = document.getElementById('single-form');
+      const data = PRESETS[key];
+      for (const [k, v] of Object.entries(data)) {
+        if (form.elements[k]) form.elements[k].value = v;
+      }
+      submitSingle(new Event('submit'));
+    }
+
+    async function submitSingle(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('single-error');
+      errEl.textContent = '';
+      const fd = new FormData(document.getElementById('single-form'));
+      const payload = Object.fromEntries(fd.entries());
+      ['age', 'day', 'campaign', 'pdays', 'previous'].forEach(k => payload[k] = parseInt(payload[k], 10));
+      payload.balance = parseFloat(payload.balance);
+
+      try {
+        const res = await fetch('/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Validasi input gagal.');
+
+        document.getElementById('res-score').textContent = fmtId(data.propensity_score, 4);
+        document.getElementById('res-meter').style.width = Math.min(100, data.propensity_score * 100) + '%';
+
+        const decCls = data.recommended_call ? 'badge-yes' : 'badge-no';
+        const tierCls = data.operational_tier.startsWith('Tier 1') ? 'badge-t1' :
+                        data.operational_tier.startsWith('Tier 2') ? 'badge-t2' : 'badge-t3';
+        document.getElementById('res-badges').innerHTML =
+          `<span class="badge ${decCls}">${data.decision_label}</span> ` +
+          `<span class="badge ${tierCls}">${data.operational_tier}</span>`;
+        document.getElementById('res-action').textContent = data.tier_action;
+      } catch (err) {
+        errEl.textContent = err.message;
+      }
+    }
+
+    function renderBatch(data) {
+      lastBatchRows = data.results || [];
+      const s = data.summary;
+      document.getElementById('batch-summary').style.display = 'grid';
+      document.getElementById('batch-table-wrap').style.display = 'block';
+      document.getElementById('btn-download').style.display = lastBatchRows.length ? 'inline-block' : 'none';
+
+      document.getElementById('b-total').textContent = s.total_customers;
+      document.getElementById('b-call').textContent = `${s.recommended_call_count} (${fmtId(s.recommended_call_pct, 1)}%)`;
+      document.getElementById('b-t1').textContent = s.tier_1_count;
+      document.getElementById('b-t2').textContent = s.tier_2_count;
+      document.getElementById('b-t3').textContent = s.tier_3_count;
+
+      const tbody = document.getElementById('batch-tbody');
+      tbody.innerHTML = lastBatchRows.map(r => {
+        const tierCls = r.operational_tier.startsWith('Tier 1') ? 'badge-t1' :
+                        r.operational_tier.startsWith('Tier 2') ? 'badge-t2' : 'badge-t3';
+        return `<tr class="${r.recommended_call ? 'row-yes' : ''}">
+          <td class="num">${r.rank}</td>
+          <td class="num">${r.age}</td>
+          <td>${r.job}</td>
+          <td class="num">${Number(r.balance).toLocaleString('id-ID')}</td>
+          <td>${r.housing}</td>
+          <td>${r.poutcome}</td>
+          <td class="num"><strong>${fmtId(r.propensity_score, 4)}</strong></td>
+          <td>${r.decision_label}</td>
+          <td><span class="badge ${tierCls}" style="margin-top:0;">${r.operational_tier}</span></td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function uploadCsv() {
+      const errEl = document.getElementById('batch-error');
+      errEl.textContent = '';
+      const fileInput = document.getElementById('csv-file');
+      if (!fileInput.files.length) {
+        errEl.textContent = 'Pilih file .csv terlebih dahulu atau klik Muat & Uji Template 5 Nasabah.';
+        return;
+      }
+      const fd = new FormData();
+      fd.append('file', fileInput.files[0]);
+      try {
+        const res = await fetch('/predict-batch', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Gagal memproses CSV.');
+        renderBatch(data);
+      } catch (err) {
+        errEl.textContent = err.message;
+      }
+    }
+
+    async function runTemplateSample() {
+      const errEl = document.getElementById('batch-error');
+      errEl.textContent = '';
+      try {
+        const sampleRes = await fetch('/template-sample');
+        const sampleData = await sampleRes.json();
+        const res = await fetch('/predict-json-batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(sampleData.rows)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Gagal scoring template.');
+        renderBatch(data);
+      } catch (err) {
+        errEl.textContent = err.message;
+      }
+    }
+
+    function downloadCsv() {
+      if (!lastBatchRows.length) return;
+      const cols = Object.keys(lastBatchRows[0]);
+      const lines = [cols.join(',')].concat(
+        lastBatchRows.map(r => cols.map(c => `"${String(r[c]).replace(/"/g, '""')}"`).join(','))
+      );
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hasil_scoring_deposito.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    (async function init() {
+      try {
+        const res = await fetch('/model-info');
+        if (res.ok) {
+          const info = await res.json();
+          document.getElementById('kpi-pr').textContent = fmtId(info.test_pr_auc, 4);
+          document.getElementById('kpi-roc').textContent = fmtId(info.test_roc_auc, 4);
+          document.getElementById('kpi-thresh').textContent = fmtId(info.optimal_threshold, 2);
+          document.getElementById('kpi-lift').textContent = fmtId(info.desil_1_lift, 2) + '×';
+          document.getElementById('kpi-cap').textContent = fmtId(info.top_40_capture_rate, 2) + '%';
+        }
+      } catch (_) {}
+      submitSingle(new Event('submit'));
+    })();
+  </script>
+</body>
+</html>
