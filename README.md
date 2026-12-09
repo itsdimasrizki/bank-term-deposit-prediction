@@ -12,13 +12,13 @@ Proyek ini menerapkan pendekatan **Klasifikasi Biner Probabilistik** berbasis *M
 
 ### Ringkasan Hasil Utama (Model Terbaik: `HistGradientBoostingClassifier` Tuned)
 * **Dataset:** `bank-full.csv` ($45.211$ observasi $\times$ $17$ atribut; $15$ fitur prediktor valid setelah eliminasi ex-post feature `duration` $\rightarrow$ $41$ fitur setelah One-Hot Encoding).
-* **PR-AUC (Test Set 20% / 9.043 data):** $\mathbf{0{,}462 - 0{,}467}$ (Bootstrap CI 95%: $0{,}432$–$0{,}500$; melampaui target teknis $\ge 0{,}45$; $\approx 4\times$ di atas baseline acak $0{,}117$).
-* **ROC-AUC (Test Set):** $\mathbf{0{,}805}$ (Bootstrap CI 95%: $0{,}790$–$0{,}820$; melampaui target teknis $\ge 0{,}80$).
-* **Threshold Optimal OOF ($\approx 0{,}18$):** Precision $0{,}444$, Recall $0{,}559$, $F_1$-Score $0{,}495$, $F_2$-Score $0{,}532$ (fokus meminimalkan *False Negative*).
+* **PR-AUC (Test Set 20% / 9.043 data):** $\mathbf{0{,}4618}$ (Bootstrap CI 95%: $0{,}4292$–$0{,}4956$; melampaui target teknis $\ge 0{,}45$; $\approx 3{,}9\times$ di atas baseline acak $0{,}1170$).
+* **ROC-AUC (Test Set):** $\mathbf{0{,}8046}$ (Bootstrap CI 95%: $0{,}7890$–$0{,}8199$; melampaui target teknis $\ge 0{,}80$).
+* **Threshold Optimal OOF ($0{,}19$ / Mode $F_1$):** Precision $0{,}4475$, Recall $0{,}5435$, $F_1$-Score $0{,}4908$, $F_2$-Score $0{,}5211$ (pada threshold optimal $F_2 = 0{,}10$: $F_2$-Score $0{,}5425$).
 * **Dampak Bisnis (Tabel Desil Lift & Cumulative Gains):**
-  * **Desil ke-1 (Top 10% nasabah prioritas):** Menghasilkan *response rate* sebesar **$51{,}9\%$** (**Lift $4{,}44\times - 4{,}47\times$**), menjaring $44{,}4\%$ total nasabah deposito.
-  * **Top 20% nasabah:** Menjaring **$62{,}3\%$** total calon nasabah deposito.
-  * **Top 40% nasabah:** Menjaring **$77{,}6\% - 78{,}4\%$** total calon nasabah deposito, memungkinkan bank memangkas hingga **$60\%$ volume panggilan telepon** sambil tetap mengamankan hampir $80\%$ potensi pembukaan deposito.
+  * **Desil ke-1 (Top 10% nasabah prioritas):** Menghasilkan *response rate* sebesar **$52{,}27\%$** (**Lift $4{,}47\times$**), menjaring **$44{,}71\%$** total nasabah deposito.
+  * **Top 20% nasabah (Desil 1–2):** Menjaring **$62{,}67\%$** total calon nasabah deposito dengan konversi rata-rata **$36{,}65\%$**.
+  * **Top 40% nasabah (Desil 1–4):** Menjaring **$77{,}60\%$** total calon nasabah deposito (konversi rata-rata **$22{,}70\%$**), memungkinkan bank memangkas **$60\%$ volume panggilan telepon** serta menurunkan estimasi CPA sebesar **$48{,}46\%$** (dari $€42{,}74$ menjadi $€22{,}03$ pada asumsi $€5$/panggilan).
 
 ---
 
@@ -57,11 +57,12 @@ ProjekAkhirRevisi/
 │   └── template_nasabah_baru.csv         # Contoh data input inferensi nasabah baru (15 fitur)
 ├── models/
 │   ├── model_deposito.joblib             # Pipeline model terlatih (Preprocessor + HistGradientBoosting)
-│   └── model_config.json                 # Metadata model, threshold optimal (0.18), dan metrik evaluasi
+│   └── model_config.json                 # Metadata model, threshold optimal (0.19), dan metrik evaluasi
 ├── docs/
 │   └── Laporan Proyek Akhir_PREDIKSI MINAT NASABAH TERHADAP DEPOSITO BERJANGKA PADA KAMPANYE TELEMARKETING BANK.pdf
 ├── .gitignore
-├── ProjekAkhir.ipynb                     # Notebook utama alur CRISP-DM lengkap & teruji
+├── projekakhir_revisi.ipynb              # Notebook utama alur CRISP-DM lengkap & teruji (revisi final)
+├── ProjekAkhir.ipynb                     # Notebook versi awal
 └── README.md                             # Panduan ringkas dan dokumentasi proyek
 ```
 
@@ -80,9 +81,9 @@ ProjekAkhirRevisi/
 1. Pastikan struktur folder telah sesuai seperti pada bagian **4. Struktur Direktori Proyek**.
 2. Buka dan jalankan Jupyter Notebook:
    ```bash
-   jupyter notebook ProjekAkhir.ipynb
+   jupyter notebook projekakhir_revisi.ipynb
    ```
-3. Pilih opsi **Kernel** $\rightarrow$ **Restart & Run All** untuk mengeksekusi seluruh sel dari Fase 1 hingga Fase 7.
+3. Pilih opsi **Kernel** $\rightarrow$ **Restart & Run All** untuk mengeksekusi seluruh sel dari Fase 1 hingga Fase 6.
 4. Notebook akan secara otomatis memuat dataset dari `data/raw/bank-full.csv`, menjalankan seluruh tahapan preprocessing dan pemodelan, serta menyimpan kembali artefak model ke `models/` dan `data/`.
 
 ### Pengujian Inferensi Data Baru

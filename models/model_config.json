@@ -1,9 +1,11 @@
 {
     "model_name": "HistGradientBoostingClassifier",
     "optimal_threshold": 0.19,
+    "optimal_f2_threshold": 0.1,
     "test_pr_auc": 0.4618070584900465,
     "test_roc_auc": 0.8045685850004676,
     "desil_1_lift": 4.47,
+    "desil_1_response_rate_pct": 52.27,
     "top_40_capture_rate": 77.6,
     "selected_features": [
         "age",
